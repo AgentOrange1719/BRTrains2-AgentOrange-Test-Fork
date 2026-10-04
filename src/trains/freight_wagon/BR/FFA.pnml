@@ -25,6 +25,30 @@ spriteset(spriteset_FFA_Maersk_trailing, "gfx/Freight/FFA_WIP2.png") {
 	template_train20px(0, 100)
 }
 
+spriteset(spriteset_FFA_HapagLloyd_leading, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 120)
+}
+
+spriteset(spriteset_FFA_HapagLloyd_trailing, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 140)
+}
+
+spriteset(spriteset_FFA_Black_leading, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 160)
+}
+
+spriteset(spriteset_FFA_Black_trailing, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 180)
+}
+
+spriteset(spriteset_FFA_Grey_leading, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 200)
+}
+
+spriteset(spriteset_FFA_Grey_trailing, "gfx/Freight/FFA_WIP2.png") {
+	template_train20px(0, 220)
+}
+
 switch(FEAT_TRAINS, SELF, sw_FFA_Yellow_sprites, position_in_articulated_veh) {
 	0: spriteset_FFA_trailing;
 	1: spriteset_FFA_leading;
@@ -40,10 +64,28 @@ switch(FEAT_TRAINS, SELF, sw_FFA_Maersk_sprites, position_in_articulated_veh) {
 	1: spriteset_FFA_Maersk_leading;
 }
 
+switch(FEAT_TRAINS, SELF, sw_FFA_HapagLloyd_sprites, position_in_articulated_veh) {
+	0: spriteset_FFA_HapagLloyd_trailing;
+	1: spriteset_FFA_HapagLloyd_leading;
+}
+
+switch(FEAT_TRAINS, SELF, sw_FFA_Black_sprites, position_in_articulated_veh) {
+	0: spriteset_FFA_Black_trailing;
+	1: spriteset_FFA_Black_leading;
+}
+
+switch(FEAT_TRAINS, SELF, sw_FFA_Grey_sprites, position_in_articulated_veh) {
+	0: spriteset_FFA_Grey_trailing;
+	1: spriteset_FFA_Grey_leading;
+}
+
 random_switch(FEAT_TRAINS, SELF, sw_FFA_Random_sprites) {
 	1: sw_FFA_Yellow_sprites;
 	1: sw_FFA_Tesco_sprites;
 	1: sw_FFA_Maersk_sprites;
+	1: sw_FFA_HapagLloyd_sprites;
+	1: sw_FFA_Black_sprites;
+	1: sw_FFA_Grey_sprites;
 }
 	
 switch(FEAT_TRAINS, SELF, sw_FFA_livery, cargo_subtype) {
@@ -51,6 +93,9 @@ switch(FEAT_TRAINS, SELF, sw_FFA_livery, cargo_subtype) {
 	1: sw_FFA_Yellow_sprites;
 	2: sw_FFA_Tesco_sprites;
 	3: sw_FFA_Maersk_sprites;
+	4: sw_FFA_HapagLloyd_sprites;
+	5: sw_FFA_Black_sprites;
+	6: sw_FFA_Grey_sprites;
 }
 
 switch(FEAT_TRAINS, SELF, sw_FFA_cargo_subtype_text, cargo_subtype) {
@@ -58,6 +103,9 @@ switch(FEAT_TRAINS, SELF, sw_FFA_cargo_subtype_text, cargo_subtype) {
 	1: return string(STR_LIVERY_SHORT, string(str_col_Yellow));
 	2: return string(str_Tesco);
 	3: return string(str_Maersk);
+	4: return string(str_HapagLloyd);
+	5: return string(STR_LIVERY_SHORT, string(str_col_Black));
+	6: return string(STR_LIVERY_SHORT, string(str_col_Grey));
 }
 
 switch(FEAT_TRAINS, SELF, sw_FFA_articulated, extra_callback_info1) {
@@ -86,7 +134,7 @@ item(FEAT_TRAINS, item_FFA, 771) {
 		power:                          0;
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		running_cost_base:              RUNNING_COST_STEAM;
-		cargo_capacity:                 50;
+		cargo_capacity:                 50;  //Total capacity is 100 per 2-part wagon
 		weight:                         36.9 ton; //2x 18.45t, per Greenbrier Europe
 		speed:                          75 mph;
 		tractive_effort_coefficient:    0.08;
