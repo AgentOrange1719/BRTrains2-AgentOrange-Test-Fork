@@ -26,6 +26,20 @@ spriteset(spriteset_BR68_ChilternBlue_reversed, "gfx/BR68_v2.png") {
 	template_train32px_old(0, 213)
 }
 
+// Unlit standalone bodies. The articulated Class 68+DVT sets keep using the
+// original baked-light spritesets above until their DVTs receive light layers.
+spriteset(spriteset_BR68_DRS_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 350) }
+spriteset(spriteset_BR68_TPE_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 375) }
+spriteset(spriteset_BR68_Chiltern_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 400) }
+spriteset(spriteset_BR68_ScotRail_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 425) }
+spriteset(spriteset_BR68_ChilternBlue_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 450) }
+spriteset(spriteset_BR68_ChilternBlue_reversed_unlit, "gfx/BR68_v2.png") { template_train32px_old(0, 475) }
+
+switch(FEAT_TRAINS, PARENT, sw_BR68_ChilternBlue_unlit, vehicle_is_reversed) {
+	0: spriteset_BR68_ChilternBlue_unlit;
+	1: spriteset_BR68_ChilternBlue_reversed_unlit;
+}
+
 switch(FEAT_TRAINS, PARENT, sw_BR68_ChilternBlue, vehicle_is_reversed)
 {
 	0: spriteset_BR68_ChilternBlue;
