@@ -6,3 +6,18 @@ spriteset (spriteset_br_710_rear, "gfx/Aventra.png") { template_train32px_old(0,
 spriteset (spriteset_br_710_purchase, "gfx/Aventra.png") {
 	template_purchase(200, 26)
 }
+
+// Classes 710/1 and 710/2 use the same four-car layout.
+switch(FEAT_TRAINS, SELF, sw_br_710_4car_body,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100),
+		 position_in_articulated_veh % 4]) {
+	0: spriteset_br_710_front;
+	1: spriteset_br_710_middle_panto;
+	3: spriteset_br_710_rear;
+	spriteset_br_710_middle;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br_710_4car_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_aventra_light_layer;
+	sw_br_710_4car_body;
+}
