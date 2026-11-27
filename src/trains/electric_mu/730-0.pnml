@@ -5,13 +5,19 @@ switch(FEAT_TRAINS, SELF, switch_br730_0_spriteset_WMR, position_in_articulated_
 	2: spriteset_br730_rear_WMR;
 }
 
-switch(FEAT_TRAINS, SELF, switch_br730_0_spriteset, cargo_subtype) {
+switch(FEAT_TRAINS, SELF, switch_br730_0_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
 	0: switch_br730_0_spriteset_WMR;	
 }
 
 switch(FEAT_TRAINS, SELF, switch_br730_0_subtype_text, cargo_subtype) {
 	0: return string(str_WMR);	
 	return CB_RESULT_NO_TEXT;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br730_0_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br730_light_layer;
+	switch_br730_0_spriteset;
 }
 
 // Define articulations
@@ -77,10 +83,11 @@ item(FEAT_TRAINS, item_br730_0, 575) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br730_0_spriteset;
+		default: switch_br730_0_sprite_stack;
 		purchase: spriteset_br730_0_purchase;
 		cargo_subtype_text: switch_br730_0_subtype_text;
 		
