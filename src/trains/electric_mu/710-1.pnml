@@ -1,11 +1,3 @@
-// Choose sprites depending on car position
-switch(FEAT_TRAINS, SELF, switch_br_710_1_spriteset, position_in_articulated_veh % 4) {
-	0: spriteset_br_710_front;
-	1: spriteset_br_710_middle_panto;
-	3: spriteset_br_710_rear;
-	spriteset_br_710_middle;
-}
-
 // Define articulations
 switch(FEAT_TRAINS, SELF, switch_br_710_1_articulated, extra_callback_info1) {
 	// extra_callback_info1 returns the car number, so 1 is the second car, 2 the third, .. so on
@@ -69,10 +61,11 @@ item(FEAT_TRAINS, item_br_710_1, 444) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br_710_1_spriteset;
+		default: sw_br_710_4car_sprite_stack;
 		purchase: spriteset_br_710_purchase;
 		
 		articulated_part: switch_br_710_1_articulated;
