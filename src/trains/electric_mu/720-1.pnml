@@ -13,7 +13,8 @@ switch(FEAT_TRAINS, SELF, switch_br_720_1_spriteset_C2C, position_in_articulated
 	spriteset_br_720_middle_C2C;
 }
 
-switch(FEAT_TRAINS, SELF, switch_br_720_1_spriteset, cargo_subtype) {
+switch(FEAT_TRAINS, SELF, switch_br_720_1_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
 	0: switch_br_720_1_spriteset_GA;
 	1: switch_br_720_1_spriteset_C2C;	
 }
@@ -22,6 +23,11 @@ switch(FEAT_TRAINS, SELF, switch_br_720_1_subtype_text, cargo_subtype) {
 	0: return string(str_GreaterAnglia);
 	1: return string(str_C2C);	
 	return CB_RESULT_NO_TEXT;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br_720_1_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_aventra_light_layer;
+	switch_br_720_1_spriteset;
 }
 
 // Define articulations
@@ -74,7 +80,7 @@ item(FEAT_TRAINS, item_br_720_1, 447) {
 		weight: 330 ton;
 		
 		sprite_id: SPRITE_ID_NEW_TRAIN; // required
-		misc_flags: bitmask(TRAIN_FLAG_MU); // acts as multiple-unit
+		misc_flags: bitmask(TRAIN_FLAG_MU, TRAIN_FLAG_SPRITE_STACK);
 		refit_cost: 0;
 		track_type: ELRL;
 		ai_special_flag: AI_FLAG_PASSENGER; // tell ai that this is a passenger train
@@ -91,7 +97,7 @@ item(FEAT_TRAINS, item_br_720_1, 447) {
 	}
 	
 	graphics {
-		default: switch_br_720_1_spriteset;
+		default: switch_br_720_1_sprite_stack;
 		purchase: spriteset_br_720_purchase;
 		cargo_subtype_text: switch_br_720_1_subtype_text;
 		

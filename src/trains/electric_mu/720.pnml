@@ -13,7 +13,8 @@ switch(FEAT_TRAINS, SELF, switch_br_720_spriteset_C2C, position_in_articulated_v
 	spriteset_br_720_middle_C2C;
 }
 
-switch(FEAT_TRAINS, SELF, switch_br_720_spriteset, cargo_subtype) {
+switch(FEAT_TRAINS, SELF, switch_br_720_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
 	0: switch_br_720_spriteset_GA;
 	1: switch_br_720_spriteset_C2C;	
 }
@@ -22,6 +23,11 @@ switch(FEAT_TRAINS, SELF, switch_br_720_subtype_text, cargo_subtype) {
 	0: return string(str_GreaterAnglia);
 	1: return string(str_C2C);	
 	return CB_RESULT_NO_TEXT;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br_720_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_aventra_light_layer;
+	switch_br_720_spriteset;
 }
 
 // Define articulations
@@ -87,10 +93,11 @@ item(FEAT_TRAINS, item_br_720, 448) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br_720_spriteset;
+		default: switch_br_720_sprite_stack;
 		purchase: spriteset_br_720_purchase;
 		cargo_subtype_text: switch_br_720_subtype_text;
 		articulated_part: switch_br_720_articulated;
