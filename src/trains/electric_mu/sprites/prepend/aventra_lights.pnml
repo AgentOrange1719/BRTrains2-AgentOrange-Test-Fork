@@ -1,0 +1,39 @@
+// The 345, 701, 710 and 720 share cab lamp positions. The 730 also has an
+// upper headlight and uses a separate sheet with the same row order.
+spriteset(spriteset_aventra_front_head, "gfx/Aventra_lights.png") { template_train32px_old(0, 0) }
+spriteset(spriteset_aventra_rear_tail, "gfx/Aventra_lights.png") { template_train32px_old(0, 25) }
+spriteset(spriteset_aventra_front_tail, "gfx/Aventra_lights.png") { template_train32px_old(0, 50) }
+spriteset(spriteset_aventra_rear_head, "gfx/Aventra_lights.png") { template_train32px_old(0, 75) }
+spriteset(spriteset_aventra_lights_off, "gfx/Aventra_lights.png") { template_train32px_old(0, 100) }
+
+spriteset(spriteset_br730_front_head, "gfx/BR730_lights.png") { template_train32px_old(0, 0) }
+spriteset(spriteset_br730_rear_tail, "gfx/BR730_lights.png") { template_train32px_old(0, 25) }
+spriteset(spriteset_br730_front_tail, "gfx/BR730_lights.png") { template_train32px_old(0, 50) }
+spriteset(spriteset_br730_rear_head, "gfx/BR730_lights.png") { template_train32px_old(0, 75) }
+
+// Bits 0 and 1 mark the first and last cars of the entire consist. Bit 2
+// marks backwards running, which swaps the colours at those ends.
+switch(FEAT_TRAINS, SELF, sw_aventra_light_state,
+		(position_in_consist == 0) |
+		((position_in_consist_from_end == 0) << 1) |
+		(train_is_driving_backwards << 2)) {
+	return;
+}
+
+switch(FEAT_TRAINS, SELF, sw_aventra_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_aventra_light_state()]) {
+	1: spriteset_aventra_front_head;
+	2: spriteset_aventra_rear_tail;
+	5: spriteset_aventra_front_tail;
+	6: spriteset_aventra_rear_head;
+	spriteset_aventra_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br730_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_aventra_light_state()]) {
+	1: spriteset_br730_front_head;
+	2: spriteset_br730_rear_tail;
+	5: spriteset_br730_front_tail;
+	6: spriteset_br730_rear_head;
+	spriteset_aventra_lights_off;
+}
