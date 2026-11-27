@@ -1,8 +1,14 @@
 // Choose sprites depending on car position
-switch(FEAT_TRAINS, SELF, switch_br_701_0_spriteset, position_in_articulated_veh % 10) {
+switch(FEAT_TRAINS, SELF, switch_br_701_0_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), position_in_articulated_veh % 10]) {
 	0: spriteset_br_701_front;
 	9: spriteset_br_701_rear;
 	spriteset_br_701_middle;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br_701_0_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_aventra_light_layer;
+	switch_br_701_0_spriteset;
 }
 
 // Define articulations
@@ -68,10 +74,11 @@ item(FEAT_TRAINS, item_br_701_0, 428) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br_701_0_spriteset;
+		default: switch_br_701_0_sprite_stack;
 		purchase: spriteset_br_701_purchase;
 		
 		cargo_capacity:						return(556/10 * param_pax);
