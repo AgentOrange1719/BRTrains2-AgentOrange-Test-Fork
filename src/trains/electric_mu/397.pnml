@@ -1,5 +1,6 @@
 // Choose sprites depending on car position
-switch(FEAT_TRAINS, SELF, switch_br_397_spriteset, position_in_articulated_veh % 5) {
+switch(FEAT_TRAINS, SELF, switch_br_397_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), position_in_articulated_veh % 5]) {
 	// 0 is first car, 1 is second car, 2 is third car, so on...
 	// % 3 means that the graphics will repeat properly if another train is added to the end
 	// so that we get: (front,middle,end);(front,middle,end)...
@@ -7,6 +8,11 @@ switch(FEAT_TRAINS, SELF, switch_br_397_spriteset, position_in_articulated_veh %
 	3: spriteset_br_397_middle_panto;
 	4: spriteset_br_397_rear;
 	spriteset_br_397_middle;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br_397_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br397_light_layer;
+	switch_br_397_spriteset;
 }
 
 // Define articulations
@@ -38,6 +44,7 @@ switch(FEAT_TRAINS, SELF, switch_br_397_can_attach_wagon, vehicle_type_id) {
 // Class 397 (5 car)
 item(FEAT_TRAINS, item_br_397, 427) {
 	property {
+		variant_group: header_Civity;
 		name: string(STR_BR_397);
 		climates_available: ALL_CLIMATES; // available in all climates
 		introduction_date: date(2019, 11, 30);
@@ -71,10 +78,11 @@ item(FEAT_TRAINS, item_br_397, 427) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br_397_spriteset;
+		default: switch_br_397_sprite_stack;
 		purchase: spriteset_br_397_purchase;
 		
 		articulated_part: switch_br_397_articulated;
