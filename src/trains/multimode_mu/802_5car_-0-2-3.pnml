@@ -43,7 +43,8 @@ switch(FEAT_TRAINS, SELF, switch_BR802_5car_spriteset_HullGreyStripe, position_i
 }
 
 // Choose sprites depending on car position
-switch(FEAT_TRAINS, SELF, switch_BR802_5car_spriteset, cargo_subtype) {
+switch(FEAT_TRAINS, SELF, switch_BR802_5car_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
 	// 0 is first car, 1 is second car, 2 is third car, so on...
 	// % 3 means that the graphics will repeat properly if another train is added to the end
 	// so that we get: (front,middle,end);(front,middle,end)...
@@ -54,6 +55,11 @@ switch(FEAT_TRAINS, SELF, switch_BR802_5car_spriteset, cargo_subtype) {
 	4: switch_BR802_5car_spriteset_Hitachi;
 	5: switch_BR802_5car_spriteset_TPEPride;
 	6: switch_BR802_5car_spriteset_HullGreyStripe;
+}
+
+switch(FEAT_TRAINS, SELF, switch_BR802_5car_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br80x_light_layer;
+	switch_BR802_5car_spriteset;
 }
 
 switch(FEAT_TRAINS, SELF, switch_BR802_5car_subtype_text, cargo_subtype) {
@@ -149,10 +155,11 @@ item(FEAT_TRAINS, item_BR802_5car, 461) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_BR802_5car_spriteset;
+		default: switch_BR802_5car_sprite_stack;
 		purchase: spriteset_BR802_purchase;
 		cargo_subtype_text: switch_BR802_5car_subtype_text;
 		
