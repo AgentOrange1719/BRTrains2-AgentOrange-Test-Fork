@@ -1,0 +1,105 @@
+// Each pair shares two rows: front headlights with rear taillights, then the
+// opposite colours. The full templates draw both cabs when running solo.
+// Single-cab templates reuse the same pixels and hide the other cab's views.
+
+// The top-left pixel is transparent on both sheets.
+template template_loco_lights_transparent() {
+	[0, 0, 1, 1, 0, 0, NOANIM]
+}
+
+// Match the crop and offset for each visible angle to template_train32px.
+template template_BR93_99_lights_front(y) {
+	template_loco_lights_transparent() // n
+	template_loco_lights_transparent() // ne
+	template_loco_lights_transparent() // e
+	[66, y, 22, 19, -5, -11, NOANIM] // se
+	[89, y, 8, 25, -3, -16, NOANIM] // s
+	[98, y, 22, 19, -13, -12, NOANIM] // sw
+	template_loco_lights_transparent() // w
+	template_loco_lights_transparent() // nw
+}
+
+template template_BR93_99_lights_rear(y) {
+	[0, y, 8, 25, -3, -16, NOANIM] // n
+	[9, y, 22, 19, -13, -12, NOANIM] // ne
+	template_loco_lights_transparent() // e
+	template_loco_lights_transparent() // se
+	template_loco_lights_transparent() // s
+	template_loco_lights_transparent() // sw
+	template_loco_lights_transparent() // w
+	[155, y, 22, 19, -5, -11, NOANIM] // nw
+}
+
+// Classes 68 and 88 follow template_train32px_old.
+template template_BR68_88_lights_front(y) {
+	template_loco_lights_transparent() // n
+	template_loco_lights_transparent() // ne
+	template_loco_lights_transparent() // e
+	[64, y, 21, 18, -4, -10, NOANIM] // se
+	[86, y, 8, 24, -3, -18, NOANIM] // s
+	[95, y, 21, 18, -13, -11, NOANIM] // sw
+	template_loco_lights_transparent() // w
+	template_loco_lights_transparent() // nw
+}
+
+template template_BR68_88_lights_rear(y) {
+	[0, y, 8, 24, -3, -11, NOANIM] // n
+	[9, y, 21, 18, -13, -11, NOANIM] // ne
+	template_loco_lights_transparent() // e
+	template_loco_lights_transparent() // se
+	template_loco_lights_transparent() // s
+	template_loco_lights_transparent() // sw
+	template_loco_lights_transparent() // w
+	[150, y, 21, 18, -4, -10, NOANIM] // nw
+}
+
+spriteset(spriteset_BR93_99_lights_forward_combined, "gfx/Electric/93_99_lights.png") { template_train32px(0, 0) }
+spriteset(spriteset_BR93_99_lights_front_head, "gfx/Electric/93_99_lights.png") { template_BR93_99_lights_front(0) }
+spriteset(spriteset_BR93_99_lights_rear_tail, "gfx/Electric/93_99_lights.png") { template_BR93_99_lights_rear(0) }
+spriteset(spriteset_BR93_99_lights_backward_combined, "gfx/Electric/93_99_lights.png") { template_train32px(0, 26) }
+spriteset(spriteset_BR93_99_lights_front_tail, "gfx/Electric/93_99_lights.png") { template_BR93_99_lights_front(26) }
+spriteset(spriteset_BR93_99_lights_rear_head, "gfx/Electric/93_99_lights.png") { template_BR93_99_lights_rear(26) }
+
+spriteset(spriteset_BR68_88_lights_forward_combined, "gfx/Electric/68_88_lights.png") { template_train32px_old(0, 0) }
+spriteset(spriteset_BR68_88_lights_front_head, "gfx/Electric/68_88_lights.png") { template_BR68_88_lights_front(0) }
+spriteset(spriteset_BR68_88_lights_rear_tail, "gfx/Electric/68_88_lights.png") { template_BR68_88_lights_rear(0) }
+spriteset(spriteset_BR68_88_lights_backward_combined, "gfx/Electric/68_88_lights.png") { template_train32px_old(0, 26) }
+spriteset(spriteset_BR68_88_lights_front_tail, "gfx/Electric/68_88_lights.png") { template_BR68_88_lights_front(26) }
+spriteset(spriteset_BR68_88_lights_rear_head, "gfx/Electric/68_88_lights.png") { template_BR68_88_lights_rear(26) }
+
+// A single transparent sprite serves all eight angles for unlit locomotives.
+spriteset(spriteset_BR68_88_93_99_lights_off, "gfx/Electric/68_88_lights.png") {
+	template_loco_lights_transparent()
+}
+
+// Bits 0 and 1 mark the exposed physical front and rear cabs. A depot flip
+// exchanges which cab faces each consist end. Bit 2 selects rear headlights
+// and front taillights when running backwards relative to the sprite.
+switch(FEAT_TRAINS, SELF, sw_BR68_88_93_99_light_state,
+		(vehicle_is_flipped ? position_in_consist_from_end == 0 : position_in_consist == 0) |
+		((vehicle_is_flipped ? position_in_consist == 0 : position_in_consist_from_end == 0) << 1) |
+		((train_is_driving_backwards ^ vehicle_is_flipped) << 2)) {
+	return;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR93_99_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_BR68_88_93_99_light_state()]) {
+	1: spriteset_BR93_99_lights_front_head;
+	2: spriteset_BR93_99_lights_rear_tail;
+	3: spriteset_BR93_99_lights_forward_combined;
+	5: spriteset_BR93_99_lights_front_tail;
+	6: spriteset_BR93_99_lights_rear_head;
+	7: spriteset_BR93_99_lights_backward_combined;
+	spriteset_BR68_88_93_99_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR68_88_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_BR68_88_93_99_light_state()]) {
+	1: spriteset_BR68_88_lights_front_head;
+	2: spriteset_BR68_88_lights_rear_tail;
+	3: spriteset_BR68_88_lights_forward_combined;
+	5: spriteset_BR68_88_lights_front_tail;
+	6: spriteset_BR68_88_lights_rear_head;
+	7: spriteset_BR68_88_lights_backward_combined;
+	spriteset_BR68_88_93_99_lights_off;
+}
