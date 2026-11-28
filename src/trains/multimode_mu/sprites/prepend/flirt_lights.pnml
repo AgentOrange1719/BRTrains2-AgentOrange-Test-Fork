@@ -1,0 +1,44 @@
+// All FLIRTs share the 28px cab template. The 231 and 756 have their
+// diagonal lamps one pixel higher than the 745 and 755.
+template template_flirt_lights(y, diagonal_y) {
+	[0, y, 8, 22, -3, -11, NOANIM] // n
+	[9, y, 19, 17, -11, -11 + diagonal_y, NOANIM] // ne
+	[29, y, 28, 12, -15, -8, NOANIM] // e
+	[58, y, 19, 17, -2, -9 + diagonal_y, NOANIM] // se
+	[78, y, 8, 22, -3, -16, NOANIM] // s
+	[87, y, 19, 17, -13, -10 + diagonal_y, NOANIM] // sw
+	[107, y, 28, 12, -14, -8, NOANIM] // w
+	[136, y, 19, 17, -4, -10 + diagonal_y, NOANIM] // nw
+}
+
+spriteset(spriteset_flirt_745_755_front_head, "gfx/FLIRT_lights.png") { template_flirt_lights(0, 0) }
+spriteset(spriteset_flirt_745_755_rear_tail, "gfx/FLIRT_lights.png") { template_flirt_lights(23, 0) }
+spriteset(spriteset_flirt_745_755_front_tail, "gfx/FLIRT_lights.png") { template_flirt_lights(46, 0) }
+spriteset(spriteset_flirt_745_755_rear_head, "gfx/FLIRT_lights.png") { template_flirt_lights(69, 0) }
+
+spriteset(spriteset_flirt_231_756_front_head, "gfx/FLIRT_lights.png") { template_flirt_lights(0, -1) }
+spriteset(spriteset_flirt_231_756_rear_tail, "gfx/FLIRT_lights.png") { template_flirt_lights(23, -1) }
+spriteset(spriteset_flirt_231_756_front_tail, "gfx/FLIRT_lights.png") { template_flirt_lights(46, -1) }
+spriteset(spriteset_flirt_231_756_rear_head, "gfx/FLIRT_lights.png") { template_flirt_lights(69, -1) }
+
+spriteset(spriteset_flirt_lights_off, "gfx/FLIRT_lights.png") {
+	[0, 0, 1, 1, 0, 0, NOANIM]
+}
+
+switch(FEAT_TRAINS, SELF, sw_flirt_745_755_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_flirt_745_755_front_head;
+	2: spriteset_flirt_745_755_rear_tail;
+	5: spriteset_flirt_745_755_front_tail;
+	6: spriteset_flirt_745_755_rear_head;
+	spriteset_flirt_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_flirt_231_756_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_flirt_231_756_front_head;
+	2: spriteset_flirt_231_756_rear_tail;
+	5: spriteset_flirt_231_756_front_tail;
+	6: spriteset_flirt_231_756_rear_head;
+	spriteset_flirt_lights_off;
+}

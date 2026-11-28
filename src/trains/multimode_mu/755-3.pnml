@@ -1,9 +1,15 @@
 // Choose sprites depending on car position
-switch(FEAT_TRAINS, SELF, switch_br_755_3_spriteset, position_in_articulated_veh % 4) {
+switch(FEAT_TRAINS, SELF, switch_br_755_3_spriteset,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), position_in_articulated_veh % 4]) {
 	0: spriteset_br755a;
     1: spriteset_br755pp;
 	2: spriteset_br755d;
     3: spriteset_br755b;
+}
+
+switch(FEAT_TRAINS, SELF, switch_br_755_3_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_flirt_745_755_light_layer;
+	switch_br_755_3_spriteset;
 }
 
 // Define articulations
@@ -90,10 +96,11 @@ item(FEAT_TRAINS, item_br_755_3, 453) {
 		visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 2, DISABLE_WAGON_POWER); // visual fx
 		extra_weight_per_wagon: 0 ton;
 		bitmask_vehicle_info: 0;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 	}
 	
 	graphics {
-		default: switch_br_755_3_spriteset;
+		default: switch_br_755_3_sprite_stack;
 		purchase: spriteset_br755_purchase;
 
 		articulated_part: switch_br_755_3_articulated;
