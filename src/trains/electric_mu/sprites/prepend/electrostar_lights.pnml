@@ -1,0 +1,100 @@
+// Gangway cabs share all eight views. Classes 376 and 378 use the same
+// sheet with the side-on lamps masked out.
+template template_electrostar_lights_off() {
+	[0, 0, 1, 1, 0, 0, NOANIM]
+}
+
+// The Class 376's diagonal lamps sit one pixel further out than the 378's.
+template template_electrostar_flat_cab_lights(y, diagonal_x) {
+	[0, y, 8, 24, -3, -11, NOANIM] // n
+	[9, y, 21, 18, -13 - diagonal_x, -11, NOANIM] // ne
+	template_electrostar_lights_off() // e
+	[64, y, 21, 18, -4 + diagonal_x, -10, NOANIM] // se
+	[86, y, 8, 24, -3, -18, NOANIM] // s
+	[95, y, 21, 18, -13 - diagonal_x, -11, NOANIM] // sw
+	template_electrostar_lights_off() // w
+	[150, y, 21, 18, -4 + diagonal_x, -10, NOANIM] // nw
+}
+
+spriteset(spriteset_electrostar_lights_front_head, "gfx/Electrostar_lights.png") { template_train32px_old(0, 0) }
+spriteset(spriteset_electrostar_lights_rear_tail, "gfx/Electrostar_lights.png") { template_train32px_old(0, 25) }
+spriteset(spriteset_electrostar_lights_front_tail, "gfx/Electrostar_lights.png") { template_train32px_old(0, 50) }
+spriteset(spriteset_electrostar_lights_rear_head, "gfx/Electrostar_lights.png") { template_train32px_old(0, 75) }
+
+spriteset(spriteset_br376_lights_front_head, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(0, 1) }
+spriteset(spriteset_br376_lights_rear_tail, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(25, 1) }
+spriteset(spriteset_br376_lights_front_tail, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(50, 1) }
+spriteset(spriteset_br376_lights_rear_head, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(75, 1) }
+
+spriteset(spriteset_br378_lights_front_head, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(0, 0) }
+spriteset(spriteset_br378_lights_rear_tail, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(25, 0) }
+spriteset(spriteset_br378_lights_front_tail, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(50, 0) }
+spriteset(spriteset_br378_lights_rear_head, "gfx/Electrostar_lights.png") { template_electrostar_flat_cab_lights(75, 0) }
+
+spriteset(spriteset_electrostar_lights_off, "gfx/Electrostar_lights.png") { template_electrostar_lights_off() }
+
+// Class 357 uses the modern template and a warmer headlight palette.
+// Its green livery also uses warm lamps in the two straight-on views.
+template template_br357_headlights(y, north_y, south_y) {
+	[0, north_y, 8, 25, -3, -16, NOANIM] // n
+	[9, y, 22, 19, -13, -12, NOANIM] // ne
+	[32, y, 33, 13, -17, -9, NOANIM] // e
+	[66, y, 22, 19, -5, -11, NOANIM] // se
+	[89, south_y, 8, 25, -3, -16, NOANIM] // s
+	[98, y, 22, 19, -13, -12, NOANIM] // sw
+	[121, y, 33, 13, -17, -9, NOANIM] // w
+	[155, y, 22, 19, -5, -11, NOANIM] // nw
+}
+
+spriteset(spriteset_br357_lights_front_head, "gfx/EMU/357_lights.png") { template_train32px(0, 0) }
+spriteset(spriteset_br357_lights_rear_tail, "gfx/EMU/357_lights.png") { template_train32px(0, 26) }
+spriteset(spriteset_br357_lights_front_tail, "gfx/EMU/357_lights.png") { template_train32px(0, 52) }
+spriteset(spriteset_br357_lights_rear_head, "gfx/EMU/357_lights.png") { template_train32px(0, 78) }
+spriteset(spriteset_br357_lights_front_head_green, "gfx/EMU/357_lights.png") { template_br357_headlights(0, 0, 104) }
+spriteset(spriteset_br357_lights_rear_head_green, "gfx/EMU/357_lights.png") { template_br357_headlights(78, 104, 78) }
+
+switch(FEAT_TRAINS, SELF, sw_br357_lights_front_head, cargo_subtype) {
+	4: spriteset_br357_lights_front_head_green;
+	spriteset_br357_lights_front_head;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br357_lights_rear_head, cargo_subtype) {
+	4: spriteset_br357_lights_rear_head_green;
+	spriteset_br357_lights_rear_head;
+}
+
+switch(FEAT_TRAINS, SELF, sw_electrostar_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_electrostar_lights_front_head;
+	2: spriteset_electrostar_lights_rear_tail;
+	5: spriteset_electrostar_lights_front_tail;
+	6: spriteset_electrostar_lights_rear_head;
+	spriteset_electrostar_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br376_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br376_lights_front_head;
+	2: spriteset_br376_lights_rear_tail;
+	5: spriteset_br376_lights_front_tail;
+	6: spriteset_br376_lights_rear_head;
+	spriteset_electrostar_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br378_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br378_lights_front_head;
+	2: spriteset_br378_lights_rear_tail;
+	5: spriteset_br378_lights_front_tail;
+	6: spriteset_br378_lights_rear_head;
+	spriteset_electrostar_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br357_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: sw_br357_lights_front_head;
+	2: spriteset_br357_lights_rear_tail;
+	5: spriteset_br357_lights_front_tail;
+	6: sw_br357_lights_rear_head;
+	spriteset_electrostar_lights_off;
+}

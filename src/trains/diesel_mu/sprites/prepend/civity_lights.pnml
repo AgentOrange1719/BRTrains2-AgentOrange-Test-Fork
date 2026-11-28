@@ -1,0 +1,93 @@
+// The 195 and 331 share a cab. The 196, 197 and 397 have different lamp
+// positions. Light rows are front head, rear tail, front tail and rear head.
+
+spriteset(spriteset_br195_331_lights_front_head, "gfx/Multiple Classes/195_331_lights.png") { template_train32px(0, 0) }
+spriteset(spriteset_br195_331_lights_rear_tail, "gfx/Multiple Classes/195_331_lights.png") { template_train32px(0, 26) }
+spriteset(spriteset_br195_331_lights_front_tail, "gfx/Multiple Classes/195_331_lights.png") { template_train32px(0, 52) }
+spriteset(spriteset_br195_331_lights_rear_head, "gfx/Multiple Classes/195_331_lights.png") { template_train32px(0, 78) }
+
+spriteset(spriteset_br196_lights_front_head, "gfx/DMU/196_lights.png") { template_train32px(0, 0) }
+spriteset(spriteset_br196_lights_rear_tail, "gfx/DMU/196_lights.png") { template_train32px(0, 26) }
+spriteset(spriteset_br196_lights_front_tail, "gfx/DMU/196_lights.png") { template_train32px(0, 52) }
+spriteset(spriteset_br196_lights_rear_head, "gfx/DMU/196_lights.png") { template_train32px(0, 78) }
+
+spriteset(spriteset_br197_lights_front_head, "gfx/BR197_lights.png") { template_train32px_old(0, 0) }
+spriteset(spriteset_br197_lights_rear_tail, "gfx/BR197_lights.png") { template_train32px_old(0, 26) }
+spriteset(spriteset_br197_lights_front_tail, "gfx/BR197_lights.png") { template_train32px_old(0, 52) }
+spriteset(spriteset_br197_lights_rear_head, "gfx/BR197_lights.png") { template_train32px_old(0, 78) }
+
+spriteset(spriteset_br397_lights_front_head, "gfx/EMU/397_lights.png") { template_train32px(0, 0) }
+spriteset(spriteset_br397_lights_rear_tail, "gfx/EMU/397_lights.png") { template_train32px(0, 26) }
+spriteset(spriteset_br397_lights_front_tail, "gfx/EMU/397_lights.png") { template_train32px(0, 52) }
+spriteset(spriteset_br397_lights_rear_head, "gfx/EMU/397_lights.png") { template_train32px(0, 78) }
+
+spriteset(spriteset_civity_lights_off, "gfx/Multiple Classes/195_331_lights.png") {
+	[0, 0, 1, 1, 0, 0, NOANIM]
+}
+
+// The WMR artwork leaves out the upper marker in the straight-on view.
+// Crop above the lower lamps in that view, compensating the y offset so
+// both liveries can use the same lit pixels at all other angles.
+template template_BR196_headlights(y, crop_n, crop_s) {
+	[0, y + crop_n, 8, 25 - crop_n, -3, -16 + crop_n, NOANIM] // n
+	[9, y, 22, 19, -13, -12, NOANIM] // ne
+	[32, y, 33, 13, -17, -9, NOANIM] // e
+	[66, y, 22, 19, -5, -11, NOANIM] // se
+	[89, y + crop_s, 8, 25 - crop_s, -3, -16 + crop_s, NOANIM] // s
+	[98, y, 22, 19, -13, -12, NOANIM] // sw
+	[121, y, 33, 13, -17, -9, NOANIM] // w
+	[155, y, 22, 19, -5, -11, NOANIM] // nw
+}
+
+spriteset(spriteset_br196_lights_front_head_WMR, "gfx/DMU/196_lights.png") { template_BR196_headlights(0, 0, 17) }
+spriteset(spriteset_br196_lights_rear_head_WMR, "gfx/DMU/196_lights.png") { template_BR196_headlights(78, 17, 0) }
+
+switch(FEAT_TRAINS, SELF, sw_br195_331_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br195_331_lights_front_head;
+	2: spriteset_br195_331_lights_rear_tail;
+	5: spriteset_br195_331_lights_front_tail;
+	6: spriteset_br195_331_lights_rear_head;
+	spriteset_civity_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br196_light_layer_WMR,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br196_lights_front_head_WMR;
+	2: spriteset_br196_lights_rear_tail;
+	5: spriteset_br196_lights_front_tail;
+	6: spriteset_br196_lights_rear_head_WMR;
+	spriteset_civity_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br196_light_layer_Chiltern,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br196_lights_front_head;
+	2: spriteset_br196_lights_rear_tail;
+	5: spriteset_br196_lights_front_tail;
+	6: spriteset_br196_lights_rear_head;
+	spriteset_civity_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br197_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br197_lights_front_head;
+	2: spriteset_br197_lights_rear_tail;
+	5: spriteset_br197_lights_front_tail;
+	6: spriteset_br197_lights_rear_head;
+	spriteset_civity_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br397_light_layer,
+		[STORE_TEMP(PALETTE_IDENTITY, 0x100), sw_articulated_light_state()]) {
+	1: spriteset_br397_lights_front_head;
+	2: spriteset_br397_lights_rear_tail;
+	5: spriteset_br397_lights_front_tail;
+	6: spriteset_br397_lights_rear_head;
+	spriteset_civity_lights_off;
+}
+
+switch(FEAT_TRAINS, SELF, sw_br196_0_light_layer, cargo_subtype) {
+	1: sw_br196_light_layer_Chiltern;
+	sw_br196_light_layer_WMR;
+}

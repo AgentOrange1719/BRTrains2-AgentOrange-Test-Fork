@@ -1,0 +1,8 @@
+// Bits 0 and 1 mark the first and last cars in the whole consist. Bit 2
+// swaps the colours at those ends when an articulated unit runs backwards.
+switch(FEAT_TRAINS, SELF, sw_articulated_light_state,
+		(position_in_consist == 0) |
+		((position_in_consist_from_end == 0) << 1) |
+		(train_is_driving_backwards << 2)) {
+	return;
+}
