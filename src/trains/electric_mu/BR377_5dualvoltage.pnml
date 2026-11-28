@@ -14,12 +14,24 @@ spriteset(spriteset_BR377_5dvc_southern, "gfx/Electrostar_v2.png") {
 spriteset(spriteset_BR377_5dvd_southern, "gfx/Electrostar_v2.png") {
 	template_train32px_old(0, 575)
 }
-switch(FEAT_TRAINS,SELF, sw_BR377_5dva,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR377_5dva,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR377_5dva_southern;
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR377_5dvb,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR377_5dva_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR377_5dva;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR377_5dvb,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR377_5dvb_southern;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR377_5dvb_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR377_5dvb;
 }
 
 switch(FEAT_TRAINS,SELF, sw_BR377_5dvc,cargo_subtype){
@@ -62,6 +74,7 @@ item (FEAT_TRAINS, item_BR377_5dv, 221) {
 		speed:							100 mph;
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2681 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -83,7 +96,7 @@ item (FEAT_TRAINS, item_BR377_5dv, 221) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR377_5dv_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR377_5dv;
-	default: 							sw_BR377_5dva;
+	default: 							sw_BR377_5dva_sprite_stack;
 	purchase:							spriteset_BR377_5dv_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -111,7 +124,7 @@ item (FEAT_TRAINS, item_BR377_5dvb, 222) {
 		running_cost_factor:			1;
 		sprite_id:						SPRITE_ID_NEW_TRAIN;
 		speed:							100 mph;
-		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE;
+		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE | bitmask(TRAIN_FLAG_SPRITE_STACK);
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
 		ai_special_flag:				AI_FLAG_CARGO;
@@ -132,7 +145,7 @@ item (FEAT_TRAINS, item_BR377_5dvb, 222) {
 	}
 	graphics {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
-	default: 							sw_BR377_5dvb;
+	default: 							sw_BR377_5dvb_sprite_stack;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	sound_effect:						sw_sound_electric_88;
 	cargo_capacity: return(63 * param_pax);

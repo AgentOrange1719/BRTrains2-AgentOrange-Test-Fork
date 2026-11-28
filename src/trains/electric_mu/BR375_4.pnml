@@ -84,7 +84,8 @@ spriteset(spriteset_BR375_4d_SE_Refurb_Blue, "gfx/Electrostar_v2.png") {
 
 
 
-switch(FEAT_TRAINS,SELF, sw_BR375_4a,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR375_4a,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR375_4a_SE_Blue;
     1:	spriteset_BR375_4a_SE_Blue_Stripe;
     2:	spriteset_BR375_4a_SE_Yellow;
@@ -92,12 +93,23 @@ switch(FEAT_TRAINS,SELF, sw_BR375_4a,cargo_subtype){
     4:	spriteset_BR375_4a_SE_Refurb_Blue;
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR375_4b,cargo_subtype){    
+switch(FEAT_TRAINS, SELF, sw_BR375_4a_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR375_4a;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR375_4b,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR375_4b_SE_Blue;
     1:	spriteset_BR375_4b_SE_Blue_Stripe;
     2:	spriteset_BR375_4b_SE_Yellow;
     3:	spriteset_BR375_4b_SE_Yellow_Stripe;
     4:	spriteset_BR375_4b_SE_Refurb_Blue;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR375_4b_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR375_4b;
 }
 
 switch(FEAT_TRAINS,SELF, sw_BR375_4c,cargo_subtype){    
@@ -151,6 +163,7 @@ item (FEAT_TRAINS, item_BR375_4, 200) {
 		speed:							100 mph;
 		refit_cost:						0;
 		track_type:						THIRD;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -172,7 +185,7 @@ item (FEAT_TRAINS, item_BR375_4, 200) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR375_4_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR375_4;
-	default: 							sw_BR375_4a;
+	default: 							sw_BR375_4a_sprite_stack;
 	purchase:							spriteset_BR375_4_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -199,7 +212,7 @@ item (FEAT_TRAINS, item_BR375_4b, 201) {
 		running_cost_factor:			1;
 		sprite_id:						SPRITE_ID_NEW_TRAIN;
 		speed:							100 mph;
-		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE;
+		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE | bitmask(TRAIN_FLAG_SPRITE_STACK);
 		refit_cost:						0;
 		track_type:						THIRD;
 		ai_special_flag:				AI_FLAG_CARGO;
@@ -220,7 +233,7 @@ item (FEAT_TRAINS, item_BR375_4b, 201) {
 	}
 	graphics {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
-	default: 							sw_BR375_4b;
+	default: 							sw_BR375_4b_sprite_stack;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	sound_effect:						sw_sound_electric_88;
 	cargo_capacity: return(56 * param_pax);

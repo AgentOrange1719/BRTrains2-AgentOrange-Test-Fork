@@ -15,12 +15,24 @@ spriteset(spriteset_BR377_4d_southern, "gfx/Electrostar_v2.png") {
 	template_train32px_old(0, 575)
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR377_4a,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR377_4a,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR377_4a_southern;
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR377_4b,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR377_4a_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR377_4a;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR377_4b,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR377_4b_southern;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR377_4b_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR377_4b;
 }
 
 switch(FEAT_TRAINS,SELF, sw_BR377_4c,cargo_subtype){
@@ -58,6 +70,7 @@ item (FEAT_TRAINS, item_BR377_4, 211) {
 		speed:							100 mph;
 		refit_cost:						0;
 		track_type:						THIRD;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -79,7 +92,7 @@ item (FEAT_TRAINS, item_BR377_4, 211) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR377_4_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR377_4;
-	default: 							sw_BR377_4a;
+	default: 							sw_BR377_4a_sprite_stack;
 	purchase:							spriteset_BR377_4_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -107,7 +120,7 @@ item (FEAT_TRAINS, item_BR377_4b, 212) {
 		running_cost_factor:			1;
 		sprite_id:						SPRITE_ID_NEW_TRAIN;
 		speed:							100 mph;
-		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE;
+		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE | bitmask(TRAIN_FLAG_SPRITE_STACK);
 		refit_cost:						0;
 		track_type:						THIRD;
 		ai_special_flag:				AI_FLAG_CARGO;
@@ -128,7 +141,7 @@ item (FEAT_TRAINS, item_BR377_4b, 212) {
 	}
 	graphics {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
-	default: 							sw_BR377_4b;
+	default: 							sw_BR377_4b_sprite_stack;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	sound_effect:						sw_sound_electric_88;
 	cargo_capacity: return(62 * param_pax);

@@ -59,18 +59,30 @@ spriteset(spriteset_BR378d_overgroundPride, "gfx/Electrostar_v2.png") {
 	template_train32px_old(0, 1875)
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR378a,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR378a,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR378a_overground;
 	1:	spriteset_BR378a_overground5;
 	2:	spriteset_BR378a_Aventra;
 	3:	spriteset_BR378a_overgroundPride;
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR378b,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR378a_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br378_light_layer;
+	sw_BR378a;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR378b,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR378b_overground;
 	1:	spriteset_BR378b_overground5;
 	2:	spriteset_BR378b_Aventra;
 	3:	spriteset_BR378b_overgroundPride;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR378b_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br378_light_layer;
+	sw_BR378b;
 }
 
 switch(FEAT_TRAINS,SELF, sw_BR378c,cargo_subtype){
@@ -166,6 +178,7 @@ item (FEAT_TRAINS, item_BR378_3dv, 225) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							1341 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -187,7 +200,7 @@ item (FEAT_TRAINS, item_BR378_3dv, 225) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR378_3_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR378_3dv;
-	default: 							sw_BR378a;
+	default: 							sw_BR378a_sprite_stack;
 	purchase:							spriteset_BR378_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -218,6 +231,7 @@ item (FEAT_TRAINS, item_BR378_4, 226) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						THIRD;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -239,7 +253,7 @@ item (FEAT_TRAINS, item_BR378_4, 226) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR378_4_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR378_4;
-	default: 							sw_BR378a;
+	default: 							sw_BR378a_sprite_stack;
 	purchase:							spriteset_BR378_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -267,6 +281,7 @@ item (FEAT_TRAINS, item_BR378_4dv, 227) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -288,7 +303,7 @@ item (FEAT_TRAINS, item_BR378_4dv, 227) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR378_3_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR378_4dv;
-	default: 							sw_BR378a;
+	default: 							sw_BR378a_sprite_stack;
 	purchase:							spriteset_BR378_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -318,6 +333,7 @@ item (FEAT_TRAINS, item_BR378_5, 228) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						THIRD;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -339,7 +355,7 @@ item (FEAT_TRAINS, item_BR378_5, 228) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR378_5_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR378_5;
-	default: 							sw_BR378a;
+	default: 							sw_BR378a_sprite_stack;
 	purchase:							spriteset_BR378_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -367,6 +383,7 @@ item (FEAT_TRAINS, item_BR378_5dv, 229) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2012 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -388,7 +405,7 @@ item (FEAT_TRAINS, item_BR378_5dv, 229) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR378_5_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR378_5dv;
-	default: 							sw_BR378a;
+	default: 							sw_BR378a_sprite_stack;
 	purchase:							spriteset_BR378_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -415,6 +432,7 @@ item (FEAT_TRAINS, item_BR378b, 231) {
 		speed:							75 mph;
 		refit_cost:						0;
 		track_type:						[THIRD, ELRL];
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							0 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -434,7 +452,7 @@ item (FEAT_TRAINS, item_BR378b, 231) {
 	graphics {
 	additional_text:					return(string(str_purchase_loco_with_liveries,string(str_purchase_type_emu),string(str_BR378_4_usage),string(str_BR378_4_eos),string(str_BR378_4_liveries)));
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;	
-	default: 							sw_BR378b;	
+	default: 							sw_BR378b_sprite_stack;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
 	sound_effect:						sw_sound_electric_88;

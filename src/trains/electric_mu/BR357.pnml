@@ -3,7 +3,8 @@ switch (FEAT_TRAINS, SELF, switch_articulated_BR357, extra_callback_info1) {
     return CB_RESULT_NO_MORE_ARTICULATED_PARTS; //stop adding vehicle parts
 }
 
-switch(FEAT_TRAINS,SELF,sw_BR357,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR357,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	sw_BR357_C2CWhite;
 	1:	sw_BR357_C2CBlue;
 	2:	sw_BR357_C2CGoGold;
@@ -11,6 +12,11 @@ switch(FEAT_TRAINS,SELF,sw_BR357,cargo_subtype){
 	4:	sw_BR357_C2CGreen;
 	5:	sw_BR357_LTS;
 	 return CB_RESULT_NO_TEXT;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR357_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_br357_light_layer;
+	sw_BR357;
 }
 
 switch(FEAT_TRAINS,SELF,sw_BR357_cargo_subtype_text,cargo_subtype){
@@ -49,6 +55,7 @@ item (FEAT_TRAINS, item_BR357, 531) {
 		speed:							100 mph;
 		refit_cost:						0;
 		track_type:						ELRL;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							2682 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -70,7 +77,7 @@ item (FEAT_TRAINS, item_BR357, 531) {
 		can_attach_wagon:			CB_RESULT_ATTACH_ALLOW;
 		cargo_subtype_text:			sw_BR357_cargo_subtype_text;
 		articulated_part:        	switch_articulated_BR357;
-		default: 					sw_BR357;
+		default: 					sw_BR357_sprite_stack;
 		purchase:					spriteset_BR357_Purchase;
 		colour_mapping: 			return PALETTE_CC_FIRST;
 		create_effect:				electric_create_visual_effect;

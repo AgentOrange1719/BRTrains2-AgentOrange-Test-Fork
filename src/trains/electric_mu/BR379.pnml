@@ -15,12 +15,24 @@ spriteset(spriteset_BR379d_GA_White, "gfx/Electrostar_v2.png") {
 	template_train32px_old(0, 1075)
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR379a,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR379a,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR379a_GA_White;
 }
 
-switch(FEAT_TRAINS,SELF, sw_BR379b,cargo_subtype){
+switch(FEAT_TRAINS, SELF, sw_BR379a_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR379a;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR379b,
+		[STORE_TEMP(CB_FLAG_MORE_SPRITES | PALETTE_USE_DEFAULT, 0x100), cargo_subtype]) {
     0:	spriteset_BR379b_GA_White;
+}
+
+switch(FEAT_TRAINS, SELF, sw_BR379b_sprite_stack, getbits(extra_callback_info1, 8, 8)) {
+	1: sw_electrostar_light_layer;
+	sw_BR379b;
 }
 
 switch(FEAT_TRAINS,SELF, sw_BR379c,cargo_subtype){
@@ -62,6 +74,7 @@ item (FEAT_TRAINS, item_BR379, 236) {
 		speed:							100 mph;
 		refit_cost:						0;
 		track_type:						ELRL;
+		misc_flags: bitmask(TRAIN_FLAG_SPRITE_STACK);
 		ai_special_flag:				AI_FLAG_CARGO;
 		power:							1609 hp;
 		running_cost_base:				RUNNING_COST_ELECTRIC;
@@ -83,7 +96,7 @@ item (FEAT_TRAINS, item_BR379, 236) {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
 	cargo_subtype_text:					sw_BR379_cargo_subtype_text;
 	articulated_part:        			switch_articulated_BR379;
-	default: 							sw_BR379a;
+	default: 							sw_BR379a_sprite_stack;
 	purchase:							spriteset_BR379_Purchase;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	create_effect:						electric_create_visual_effect;
@@ -111,7 +124,7 @@ item (FEAT_TRAINS, item_BR379_b, 237) {
 		running_cost_factor:			1;
 		sprite_id:						SPRITE_ID_NEW_TRAIN;
 		speed:							100 mph;
-		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE;
+		misc_flags:		 TRAIN_FLAG_NO_BREAKDOWN_SMOKE | bitmask(TRAIN_FLAG_SPRITE_STACK);
 		refit_cost:						0;
 		track_type:						ELRL;
 		ai_special_flag:				AI_FLAG_CARGO;
@@ -132,7 +145,7 @@ item (FEAT_TRAINS, item_BR379_b, 237) {
 	}
 	graphics {
 	can_attach_wagon:					CB_RESULT_ATTACH_ALLOW;
-	default: 							sw_BR379b;
+	default: 							sw_BR379b_sprite_stack;
 	colour_mapping: 					return PALETTE_CC_FIRST;
 	sound_effect:						sw_sound_electric_88;
 	cargo_capacity: return(62 * param_pax);
